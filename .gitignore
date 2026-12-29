@@ -1,0 +1,6 @@
+node_modules/
+playwright-report/
+test-results/
+# Звіти Artillery великі, у репозиторії лише load-test.yml
+warmup.json
+stress.json

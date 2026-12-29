@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA-дашборд: AcademyBugs і Petstore</title>
+<style>
+  body { margin: 0; padding: 24px; background: #f4f5f7; color: #191919; font: 15px/1.4 "Segoe UI", Arial, sans-serif; }
+  header, main { max-width: 1200px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  h2 { margin: 0 0 2px; font-size: 17px; }
+  p { margin: 0 0 12px; color: #666; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 16px; margin-top: 16px; }
+  section { padding: 18px; background: #fff; border-radius: 10px; min-width: 0; }
+  .chart { position: relative; height: 270px; }
+  .kpis { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 8px; }
+  .kpis strong { display: block; font-size: 26px; }
+  .kpis span { color: #666; font-size: 13px; }
+  .small { height: 195px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>QA-дашборд: AcademyBugs і Swagger Petstore</h1>
+  <p>Навантаження виміряно на локальній копії Petstore: Docker, 1 ядро, 512 МБ.</p>
+</header>
+<main>
+  <section>
+    <h2>1. Статус автотестів</h2>
+    <p id="source"></p>
+    <div class="chart"><canvas id="autotests" role="img" aria-label="Співвідношення пройдених, провалених і пропущених автотестів"></canvas></div>
+  </section>
+  <section>
+    <h2>2. Дефекти за критичністю</h2>
+    <p>Кількість знайдених дефектів за модулями</p>
+    <div class="chart"><canvas id="defects" role="img" aria-label="Кількість дефектів за критичністю та модулем"></canvas></div>
+  </section>
+  <section>
+    <h2>3. Час відгуку API</h2>
+    <p>POST /pet, мілісекунди. Метрики p95 і max виділено: помаранчевий 5 RPS, червоний 50 RPS</p>
+    <div class="chart"><canvas id="response" role="img" aria-label="Час відгуку за 5 і 50 запитів на секунду"></canvas></div>
+  </section>
+  <section>
+    <h2>4. Надійність під стресом</h2>
+    <p>50 запитів на секунду протягом 20 секунд</p>
+    <div class="kpis">
+      <div><strong id="success"></strong><span>успішних запитів</span></div>
+      <div><strong id="timeouts"></strong><span>ETIMEDOUT</span></div>
+      <div><strong id="rps"></strong><span>запитів на секунду</span></div>
+    </div>
+    <div class="chart small"><canvas id="reliability" role="img" aria-label="Частка успішних запитів і таймаутів"></canvas></div>
+  </section>
+</main>
+<script src="chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

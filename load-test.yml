@@ -1,0 +1,31 @@
+# Навантажувальні прогони POST /pet.
+#   npx artillery run -e warmup --output warmup.json load-test.yml
+#   npx artillery run -e stress --output stress.json load-test.yml
+# За замовчуванням ціль: локальна копія Petstore (docker compose up -d).
+config:
+  target: "http://localhost:8080/v2"
+  http:
+    timeout: 10
+  environments:
+    warmup:
+      phases:
+        - name: "Warm-up"
+          duration: 10
+          arrivalRate: 5
+    stress:
+      phases:
+        - name: "Stress"
+          duration: 20
+          arrivalRate: 50
+scenarios:
+  - name: "Create pet objects"
+    flow:
+      - post:
+          url: "/pet"
+          headers:
+            Accept: "application/json"
+          json:
+            id: "{{ $randomNumber(1, 1000000) }}"
+            name: "Load-Test-Cat"
+            photoUrls: []
+            status: "available"
